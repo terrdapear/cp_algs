@@ -14,3 +14,5 @@ def solve():
     print("\n".join([str(x) for x in out]))
 
 solve()
+
+# Give up on your dreams and die - Levi Ackerman
