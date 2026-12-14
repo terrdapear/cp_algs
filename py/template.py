@@ -1,18 +1,22 @@
 import sys
 #sys.setrecursionlimit(300_000)
 
-def solve():
+def solve(I,O): # sol rawr
+    pass
+
+def main():
     out = []
     
     I = sys.stdin.readline
     O = out.append
     
-    t = int(I())
+    t = 1
+    t = int(I()) # comment out if necessary
     for _ in range(t):
-        pass#ans
+        solve(I,O)
         
-    print("\n".join([str(x) for x in out]))
+    print("\n".join(map(str,out)))
 
-solve()
+main()
 
 # Give up on your dreams and die - Levi Ackerman
