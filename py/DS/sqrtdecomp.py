@@ -1,6 +1,6 @@
 from math import isqrt
 
-class SqrtTree:
+class SqrtDecomposition: # indices are 0-indexed
     def __init__(s, a): 
         s.a = list(a)
         s.n = len(s.a)
@@ -11,16 +11,19 @@ class SqrtTree:
             s.sums[i // s.B] += s.a[i]                  # sum
 
     def assign(s, x, y):
+    # a[x] = y and updates block accordingly
         b = x // s.B
         old = s.a[x]
         s.a[x] = y
         s.sums[b] += (y - old)                          # invertible only
 
     def add(s, x, delta): 
+    # a[x] += delta and updates block accordingly
         s.a[x] += delta
         s.sums[x // s.B] += delta                       # 
 
     def query(s, L, R): 
+    # range query over a[l..r] inclusive
         b1, b2 = L // s.B, R // s.B
         ans = 0                                         # identity value
 
