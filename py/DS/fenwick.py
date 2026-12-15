@@ -1,4 +1,4 @@
-class FenwickTree:
+class FenwickTree: # indices are 0-indexed
     def __init__(s, a):
         s.a = list(a)
         s.n = len(a)
@@ -8,7 +8,8 @@ class FenwickTree:
             if p <= s.n:
                 s.T[p] += s.T[i]
 
-    def sum(s, x): #for diff arrays, sum(x) = a[x]
+    def sum(s, x): # recall in a diff array, sum(x) = a[x]
+    # prefix sum over a[0..x] inclusive
         x += 1
         total = 0
         while x:
@@ -17,19 +18,24 @@ class FenwickTree:
         return total
    
     def add(s, x, delta): 
+    # a[x] += delta and updates tree accordingly
+        s.a[x] += delta
         x += 1
         while x <= s.n:
             s.T[x] += delta
             x += (x & -x)
     
     def assign(s, x, y):
+    # a[x] = y and updates tree accordingly
         delta = y - s.a[x]
-        s.a[x] = y
         s.add(x, delta)
 
-    def query(s, L, R): #inclusive, 0-indexing
-        return s.sum(R) - s.sum(L-1)
+    def query(s, l, r): 
+    # range sum over a[l..r] inclusive
+        return s.sum(r) - s.sum(l-1)
 
-    def update(s, L, R, delta): #for diff arrays
-       s.add(L, delta)
-       s.add(R+1, -delta)
+    def update(s, l, r, delta): 
+    # range updates a[l..r] if a is a difference array
+        s.add(l, delta)
+        if r + 1 < s.n:
+            s.add(r+1, -delta)
