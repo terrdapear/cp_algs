@@ -1,8 +1,6 @@
-#include <vector>
-#include <cmath>
-#include <algorithm>
-using namespace std;
+#include <bits/stdc++.h>
 
+using namespace std;
 using ll = long long;
 using vll = vector<long long>;
 

@@ -1,10 +1,7 @@
-#include <queue>
-#include <utility>
-#include <vector>
+#include <bits/stdc++.h>
 
 using namespace std;
 using vi = vector<int>;
-
 const int INF = 1e9;
 
 // param: adjacency list, source vertices
