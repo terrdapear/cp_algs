@@ -30,6 +30,7 @@ ll get_ans(){
 }
 
 vll mos(vector<Query>& queries){
+// offline range queries in O((n + q) sqrt n) time
 
     // TODO: initialize B
 

@@ -6,7 +6,8 @@ using vll = vector<long long>;
 
 struct SqrtDecomposition{ // indices are 0-indexed
     int n, B;
-    vll a, sums;                                 
+    vll a, blocks;    
+    ll ans;
 
     SqrtDecomposition(const vll& arr){           
     // constructor
@@ -14,9 +15,11 @@ struct SqrtDecomposition{ // indices are 0-indexed
         n = a.size();
         B = max(1, (int)sqrt(n));
 
-        sums.assign((n + B - 1) / B, 0);          // identity / initial block value
+        blocks.assign((n + B - 1) / B, 0);          // identity / initial block value
+
         for (int i = 0; i < n; i++){
-            sums[i / B] += a[i];                  // combine (sum / freq / min / max)
+            int b = i / B;
+            // TODO: precompute blocks
         }
     }
 
@@ -25,37 +28,38 @@ struct SqrtDecomposition{ // indices are 0-indexed
         int b = x / B;
         ll old = a[x];
         a[x] = y;
-        sums[b] += (y - old);                     // invertible only
+
+        // TODO: update block b
+        // O(1) for invertible operations  block += (new - old);
+        // O(sqrt n) for non-invertible    reprocess the entire block
     }
 
-    void add(int x, ll delta){
-    // a[x] += delta and updates block accordingly
-        a[x] += delta;
-        sums[x / B] += delta;                     // 
-    }
 
     ll query(int l, int r){                      
     // range query over a[l..r] inclusive
         int b1 = l / B, b2 = r / B;
-        ll ans = 0;                               // identity value
+
+        // TODO: initialize ans
 
         if (b1 == b2){
             for (int i = l; i <= r; i++){
-                ans += a[i];                      // 
+                add(i);                     
             }
             return ans;
         }
 
-        for (int i = l; i < (b1 + 1) * B; i++){
-            ans += a[i];                          // 
-        }
-        for (int b = b1 + 1; b < b2; b++){
-            ans += sums[b];                       // 
-        }
-        for (int i = b2 * B; i <= r; i++){
-            ans += a[i];                          // 
-        }
+        for (int i = l; i < (b1 + 1) * B; i++) add(i);                       
+        for (int b = b1 + 1; b < b2; b++) add_block(b);                
+        for (int i = b2 * B; i <= r; i++) add(i);                          
 
         return ans;
+    }
+
+    void add(int idx){
+        // TODO: add value at idx to ans
+    }
+
+    void add_block(int b){
+        // TODO: add block b to ans
     }
 };
