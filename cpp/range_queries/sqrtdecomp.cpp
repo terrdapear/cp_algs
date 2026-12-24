@@ -5,6 +5,9 @@ using ll = long long;
 using vll = vector<long long>;
 
 struct SqrtDecomposition{ // indices are 0-indexed
+    static constexpr ll ID; // add: 0, min: INF, max: -INF
+    // TODO: declare identity value ID =
+
     int n, B;
     vll a, blocks;    
     ll ans;
@@ -15,7 +18,7 @@ struct SqrtDecomposition{ // indices are 0-indexed
         n = a.size();
         B = max(1, (int)sqrt(n));
 
-        blocks.assign((n + B - 1) / B, 0);          // identity / initial block value
+        blocks.assign((n + B - 1) / B, ID);        
 
         for (int i = 0; i < n; i++){
             int b = i / B;
@@ -30,16 +33,24 @@ struct SqrtDecomposition{ // indices are 0-indexed
         a[x] = y;
 
         // TODO: update block b
-        // O(1) for invertible operations  block += (new - old);
+        // O(1) for invertible operations  block += (y - old);
         // O(sqrt n) for non-invertible    reprocess the entire block
+        //                                 i = b*B to min(n, (b+1)*B)
     }
 
+    void add(int idx){
+        // TODO: add value at idx to ans
+    }
+
+    void add_block(int b){
+        // TODO: add block b to ans
+    }
 
     ll query(int l, int r){                      
     // range query over a[l..r] inclusive
         int b1 = l / B, b2 = r / B;
 
-        // TODO: initialize ans
+        ans = ID;
 
         if (b1 == b2){
             for (int i = l; i <= r; i++){
@@ -53,13 +64,5 @@ struct SqrtDecomposition{ // indices are 0-indexed
         for (int i = b2 * B; i <= r; i++) add(i);                          
 
         return ans;
-    }
-
-    void add(int idx){
-        // TODO: add value at idx to ans
-    }
-
-    void add_block(int b){
-        // TODO: add block b to ans
     }
 };

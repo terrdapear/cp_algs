@@ -30,9 +30,10 @@ ll get_ans(){
 }
 
 vll mos(vector<Query>& queries){
-// offline range queries in O((n + q) sqrt n) time
+// offline range queries in O(n^2/B + qB + q log q) time
 
     // TODO: initialize B
+    // Usually B = n/sqrt q; complexity simplifies to O(n sqrt q)
 
     vll answers(queries.size());
     sort(queries.begin(),queries.end());
