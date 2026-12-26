@@ -56,7 +56,7 @@ struct FenwickTree{ // indices are 0-indexed
         return sum(r) - sum(l - 1);
     }
 
-    void update(int l, int r, ll delta){
+    void radd(int l, int r, ll delta){
     // range updates a[l..r] if a is a difference array
         add(l, delta);
         if (r + 1 < n) add(r + 1, -delta);

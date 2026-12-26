@@ -10,10 +10,8 @@ int B;
 
 struct Query{
     int l, r, idx;
-    bool operator<(Query other) const
-    {
-        return make_pair(l / B, r) <
-               make_pair(other.l / B, other.r);
+    bool operator<(Query other) const {
+        return make_pair(l / B, r) < make_pair(other.l / B, other.r);
     }
 };
 
@@ -32,8 +30,8 @@ ll get_ans(){
 vll mos(vector<Query>& queries){
 // offline range queries in O(n^2/B + qB + q log q) time
 
-    // TODO: initialize B
-    // Usually B = n/sqrt q; complexity simplifies to O(n sqrt q)
+    // TODO: initialize B = max(1, (int)(n / sqrt(max(1, (int)queries.size()))));
+    // complexity simplifies to O(n sqrt q)
 
     vll answers(queries.size());
     sort(queries.begin(),queries.end());

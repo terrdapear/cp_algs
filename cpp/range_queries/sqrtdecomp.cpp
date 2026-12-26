@@ -47,7 +47,7 @@ struct SqrtDecomposition{ // indices are 0-indexed
     }
 
     ll query(int l, int r){                      
-    // range query over a[l..r] inclusive
+    // range query over a[l..r] inclusive in O(N/B + B) time
         int b1 = l / B, b2 = r / B;
 
         ans = ID;
