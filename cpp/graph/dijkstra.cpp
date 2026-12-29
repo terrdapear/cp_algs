@@ -2,8 +2,9 @@
 
 using namespace std;
 using ll = long long;
-using vi = vector<int>;
 using vll = vector<ll>;
+
+using vi = vector<int>;
 using pli = pair<ll, int>; 
 
 const ll INF = 1e18;
