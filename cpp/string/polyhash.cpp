@@ -11,9 +11,27 @@ const u64 M = (1ULL << 61) - 1;
 mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
 const u64 B = uniform_int_distribution<u64>(300, M - 1)(rng);
 
-u64 mod(u128 x){
+u64 mod(u128 x){ // mod(a + b) is fine
     u64 res = (u64)(x >> 61) + (u64)(x & M);
     return res >= M ? res - M : res;
+}
+
+u64 submod(u64 a, u64 b){
+    return a >= b ? a - b : a + M - b;
+}
+
+u64 mulmod(u64 a, u64 b){
+    return mod((u128)a * b);
+}
+
+// both give s[0]*B^(n-1) + ... + s[n-1]*B^0 (highest power on left)
+u64 get_hash(const string& s){
+// hash of whole string in O(n) time
+    u64 h = 0;
+    for (char c : s){
+        h = mod((u128)h*B + (unsigned char)c + 1);
+    }
+    return h;
 }
 
 struct Hash{ // 0-indexed
@@ -32,8 +50,6 @@ struct Hash{ // 0-indexed
 
     u64 get(int l, int r){
     // hash of s[l..r] inclusive in O(1) time
-        u64 sub = mod((u128)h[l]*p[r - l + 1]);
-        u64 res = h[r + 1] + M - sub;
-        return res >= M ? res - M: res;
+        return submod(h[r + 1], mod((u128)h[l]*p[r - l + 1]));
     }
 };
