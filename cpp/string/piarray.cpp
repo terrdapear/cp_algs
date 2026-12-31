@@ -6,7 +6,7 @@ using vll = vector<long long>;
 
 using vi = vector<int>;
 
-vi piArray(const string& s){
+vi PiArray(const string& s){
 // pi[i] = length of longest proper prefix
 // of s[0..i] that matches a suffix of s[0..i]
     int n = s.size();
