@@ -25,7 +25,7 @@ u64 mulmod(u64 a, u64 b){
 }
 
 // both give s[0]*B^(n-1) + ... + s[n-1]*B^0 (highest power on left)
-u64 get_hash(const string& s){
+u64 gethash(const string& s){
 // hash of whole string in O(n) time
     u64 h = 0;
     for (char c : s){
