@@ -34,22 +34,27 @@ u64 gethash(const string& s){
     return h;
 }
 
+vector<u64> pw = {1};
+u64 get_pw(int k){
+    while ((int)pw.size() <= k)
+        pw.push_back(mulmod(pw.back(), B));
+    return pw[k];
+}
+
 struct Hash{ // 0-indexed
-    vector<u64> h, p;
+    vector<u64> h;
 
     Hash(const string& s){
     // constructs in O(n) time
         int n = s.size();
         h.assign(n + 1, 0);
-        p.assign(n + 1, 1);
         for (int i=0; i<n; i++){
             h[i + 1] = mod((u128)h[i]*B + (unsigned char)s[i] + 1);
-            p[i + 1] = mod((u128)p[i]*B);
         }
     }
 
-    u64 get(int l, int r){
-    // hash of s[l..r] inclusive in O(1) time
-        return submod(h[r + 1], mod((u128)h[l]*p[r - l + 1]));
+    u64 get(int l, int r) const {
+    // hash of s[l..r] inclusive in O(1) amortized time
+        return submod(h[r + 1], mulmod(h[l], get_pw(r - l + 1)));
     }
 };
