@@ -4,6 +4,8 @@ using namespace std;
 using ll = long long;
 using vll = vector<long long>;
 
+// very loosely inspired from tourist
+
 using u64 = uint64_t;
 using u128 = __uint128_t;
 
@@ -42,9 +44,10 @@ u64 get_pw(int k){
 }
 
 struct Hash{ // 0-indexed
+    string s;
     vector<u64> h;
 
-    Hash(const string& s){
+    Hash(const string& str) : s(str){
     // constructs in O(n) time
         int n = s.size();
         h.assign(n + 1, 0);
@@ -56,5 +59,36 @@ struct Hash{ // 0-indexed
     u64 get(int l, int r) const {
     // hash of s[l..r] inclusive in O(1) amortized time
         return submod(h[r + 1], mulmod(h[l], get_pw(r - l + 1)));
+    }
+
+    int lcp(int l1, int r1, const Hash& o, int l2, int r2) const {
+    // lcp length of s[l1..r1] and o.s[l2..r2] inclusive in O(log n) amortized time
+        int len1 = r1 - l1 + 1, len2 = r2 - l2 + 1;
+        int lo = 0, hi = min(len1, len2);
+        while (lo < hi){
+            int mid = (lo + hi + 1) / 2;
+            if (get(l1, l1 + mid - 1) == o.get(l2, l2 + mid - 1)) lo = mid;
+            else hi = mid - 1;
+        }
+        return lo;
+    }
+
+    int lcp(int l1, int r1, int l2, int r2) const {
+    // lcp length of s[l1..r1] and s[l2..r2] inclusive in O(log n) amortized time
+        return lcp(l1, r1, *this, l2, r2);
+    }
+
+    int cmp(int l1, int r1, const Hash& o, int l2, int r2) const {
+    // -1 if s[l1..r1] < o.s[l2..r2], 0 if equal, 1 if greater in O(log n) amortized time
+        int len1 = r1 - l1 + 1, len2 = r2 - l2 + 1;
+        int l = lcp(l1, r1, o, l2, r2);
+        if (l == min(len1, len2)) return (len1 > len2) - (len1 < len2);
+        unsigned char c1 = s[l1 + l], c2 = o.s[l2 + l];
+        return (c1 > c2) - (c1 < c2);
+    }
+
+    int cmp(int l1, int r1, int l2, int r2) const {
+    // -1 if s[l1..r1] < s[l2..r2], 0 if equal, 1 if greater in O(log n) amortized time
+        return cmp(l1, r1, *this, l2, r2);
     }
 };
